@@ -1,59 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300&display=swap" rel="stylesheet">
-        <link rel="stylesheet" type="text/css" href="personalweb.css">
-        <meta charset="UTF-8">
-        <title>Title</title>
-    </head>
-    <body>
-        <header class="menu">
-            <a href="#home"><h2 class="home">home</h2></a>
-            <a href="#about"><h2 class="about">about</h2></a>
-                <a href="#projects"><h2 class="projects">projects</h2></a>
-        </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maya Degafe</title>
+  <meta name="description" content="Maya Degafe: computer science at UVA. Work, projects, teaching, and the rest of my life, sorted into four groups.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#board">Skip to the board</a>
 
-        <div id="home" class="snippit">
-            <div class="text-container">
-                <span class="hi" id="hi-typed"></span>
-                <span id="bigname-typed" class="bigname typed-text"></span>
-            </div>
-            <span class="cursor" id="main-cursor">|</span>
-        </div>
+  <header class="top">
+    <a class="mark" href="#">Maya Degafe</a>
+    <a class="resume" href="https://www.linkedin.com/in/maya-degafe/">LinkedIn</a>
+  </header>
 
-        <span class="title">
-            <p><span class="highlight">>> computer & data science undergrad @ UVA </span></p>
-        </span>
+  <section class="intro">
+    <h1>Hi, I'm Maya!</h1>
+    <p>CS + data science at UVA, class of 2027. I've built AI systems, full-stack web apps in React, FastAPI, and Django, and I've taught software engineering as a TA.</p>
 
-        <div class="footer-social-icons">
-            <ul class="social-icons">
-                <li><a href="https://www.linkedin.com/in/maya-degafe/" class="social-icon"> <i class="fa fa-linkedin"></i></a></li>
-                <li><a href="https://github.com/cowwie" class="social-icon"> <i class="fa fa-github"></i></a></li>
-            </ul>
-        </div>
+    <div class="groups" role="group" aria-label="Show a group">
+      <button class="chip" data-show="all" aria-pressed="true">Everything</button>
+      <button class="chip g-work" data-show="work" aria-pressed="false">Work</button>
+      <button class="chip g-build" data-show="build" aria-pressed="false">Projects and research</button>
+      <button class="chip g-teach" data-show="teach" aria-pressed="false">Teaching and leading</button>
+      <button class="chip g-life" data-show="life" aria-pressed="false">Off the clock</button>
+    </div>
+  </section>
+
+  <main class="board" id="board">
+
+    <article class="tile g-work" data-group="work">
+      <p class="where">CapTech Consulting, software engineer intern, summer 2026</p>
+      <h2>Built an airline customer-service chatbot, end to end</h2>
+      <p>Sole engineer on a RAG chatbot for a simulated airline client (38M+ passengers a year in the case). It searches 20 policy documents with pgvector embeddings. When a question needs live data, like a flight or a customer's account, an intent classifier triggers MCP tool calls against 500K+ flight records.</p>
+      <p>Added fallback answers for low-confidence questions and separate handling for frustrated or distressed users. Also built a real-time loyalty engine that computes a customer's tier from a rolling 365-day point history, with cabin and tier multipliers across multi-leg trips.</p>
+      <p>Plus FastAPI endpoints, the React chat UI, and accessibility fixes found with WAVE. I was the client's main point of contact on architecture.</p>
+      <p class="stack">Python, FastAPI, PostgreSQL + pgvector, MCP, React</p>
+    </article>
+
+    <article class="tile g-work" data-group="work">
+      <p class="where">theCourseForum, frontend developer since August 2025</p>
+      <h2>Why did UVA students stop writing course reviews?</h2>
+      <p>Review submissions were dropping on a platform used by 20,000+ students, so I'm leading a redesign of the review page: student surveys and competitor research to find where people drop off, then Figma mockups and user testing before building it in React inside the existing Django app. It's the site's first major redesign since 2005.</p>
+    </article>
+
+    <article class="tile g-build" data-group="build">
+      <p class="where">In progress</p>
+      <h2>Gist</h2>
+      <p>Get a random topic, research it for five minutes, then explain it in one. An AI reviewer tells you how clear you were. I'm building it because I want to get better at exactly that.</p>
+      <a href="https://github.com/maya-degafe/gist">See the code</a>
+    </article>
+
+    <article class="tile g-work" data-group="work">
+      <p class="where">Julie Products, website testing and design feedback intern, Sept 2025 to Feb 2026</p>
+      <h2>Helped a company rebuild its website around a new mission</h2>
+      <p>Julie was pivoting from retail to sexual health education, and its website had to change with it. I ran usability tests and design reviews, and the engineers and designers adopted my recommendations on navigation, accessibility, and how the educational content was presented. The result was simpler navigation, faster load times across devices, and clearer content.</p>
+    </article>
+
+    <article class="tile g-teach" data-group="teach">
+      <p class="where">Kode With Klossy, 2024 to 2025</p>
+      <h2>From teaching students to running instruction behind the scenes</h2>
+      <p>In 2024 I taught web development to teenage girls and nonbinary students. In 2025, as an instruction intern, I managed curriculum delivery across four technical tracks, wrote 40+ onboarding guides for 200+ staff, and built Airtable automations and dashboards over 2,000+ student records.</p>
+    </article>
+
+    <article class="tile g-build" data-group="build">
+      <p class="where">UVA engineering thesis research, 2026 to 2027</p>      
+      <h2>How Meta's moderation promises in Ethiopia eroded</h2>
+      <p>Research on content moderation in Amharic and Oromo after 2021: tracing how Meta's commitments fell away through partner exits, funding cuts, and its 2025 moderation rollback.</p>
+    </article>
+
+    <figure class="tile g-life photo" data-group="life">
+      <!-- Swap the div for your photo:  <img src="images/painting.jpg" alt="Landscape painting of …"> -->
+      <img src="images/carybook.jpeg" alt="A black-and-white cat sitting in front of bookshelves at a bookstore in Carytown, Richmond" loading="lazy">
+      <figcaption>i love to read and finding cute bookstores; this is a find in Carytown, Richmond!</figcaption>
+    </figure>
+
+    <article class="tile g-teach" data-group="teach">
+      <p class="where">UVA, teaching assistant since September 2026</p>
+      <h2>TA for Software Development Essentials, a 223-student course</h2>
+      <p>I run weekly office hours, debugging student code across Java, JUnit, Gradle, and Git, and grade assignments with feedback on testing, test-driven development, and code design.</p>
+    </article>
+
+    <article class="tile g-build" data-group="build">
+      <p class="where">With a team, spring 2025</p>
+      <h2>FlipSide</h2>
+      <p>A web app for getting out of news echo chambers. Paste a link to a political article and FlipSide shows two panels side by side: a GPT-4 summary with pros and cons, and a counter-article from a source with the opposite political bias.</p>
+      <p>I led the React and Tailwind frontend and built FastAPI features for article scraping, GPT summaries, and political-bias detection.</p>
+      <p class="stack">React, Tailwind, FastAPI, Python, GPT-4, NewsAPI</p>
+    </article>
+
+    <article class="tile g-teach" data-group="teach">
+      <p class="where">Rodman Scholars</p>
+      <h2>I lead the mid-year selection committee</h2>
+      <p>Three years of reading applications and spearheading selection of the next class of scholars.</p>
+    </article>
+
+    <article class="tile g-build" data-group="build">
+      <p class="where">CavExchange, fall 2025</p>
+      <h2>A student marketplace, built by a 5-person Scrum team</h2>
+      <p>As requirements lead, I surveyed students and turned what they said into user stories. I built multi-image upload, the home feed, and profile management, each with unit tests.</p>
+      <p class="stack">Django, Python</p>
+    </article>
+
+    <article class="tile g-teach" data-group="teach">
+      <p class="where">UVA computer science</p>
+      <h2>Proposing a systems and cloud track for the CS curriculum</h2>
+      <p>A proposed redesign of UVA's CS curriculum that adds a path focused on system design and cloud computing.</p>
+    </article>
+
+    <figure class="tile g-life photo" data-group="life">
+      <img src="images/mayanpizza.jpg" alt="Maya smiling and holding a homemade pizza with tomato sauce, melted mozzarella, and pesto" loading="lazy">
+      <figcaption>i love making food, like this pizza (dough and all)!</figcaption>
+    </figure>
 
 
-        <div id="about" class = "totalabout">
-            <div class = "leftabout">
-                <h1 class = "headertxt">About</h1>
-                <p class = "txt">Hi! My name is Maya Degafe, a CS + DS student at UVA from Northern Virginia. My free time is either spent with my family (over calls or in person), doing the daily NYT puzzles, or reading (currently reading RBG's memoir).</p>
-                <p class = "txt"><span class="bolded">I'm very passionate about STEM educational equity!</span> As a result, I have served as an STEM educator for those who are often underrepresented in the field. Most notably, I spent Summer 2024 interning at <a href="https://www.kodewithklossy.com/"><span class="bolded">Kode With Klossy</span></a>, where I taught web development principles to teenage girls / nonbinary people :)</p>
-            </div>
-            <div class = "rightabout">
-                <h1 class = "headertxt">Skills</h1>
-                <p class = "txt">I am a self-taught artist (I love landscapes), baker, and can recite the Gettysburg Address from memory. On a more related note, I am proficient in <span class="bolded">Java, Python, HTML</span> and <span class="bolded">JavaScript</span>!</p>
-                <p class = "txt">I am currently working on my proficiency for <span class="bolded">Kotlin</span> and <span class="bolded">Swift</span>, and getting into ML/AI with <span class="bolded">PyTorch</span>.</p>
-            </div>
-            <div id="projects" class="rightabout">
-                <h1 class = "headertxt">My Work</h1>
-                <p class = "txt">//⚠️area is still in progress⚠️</p>
-                <p class = "txt">//check out my resume <span class="bolded"><a href="https://drive.google.com/file/d/1BIulwLr7oQYYHtf1PyNmCllfzgxVmTC-/view?usp=sharing">here</a></span>!</p>
-            </div>
-        </div>
+    <article class="tile g-teach" data-group="teach">
+      <p class="where">Women in Computer Science, since April 2025</p>
+      <h2>Hackathon co-head and publicist</h2>
+      <p>I lead a 100+ person team across six subcommittees to run a university-wide hackathon, and secured $20K+ in sponsorships, building a sponsor pipeline that connects students with mentors in industry.</p>
+    </article>
 
-        <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-        <script src="personalweb.js"></script>
-    </body>
+    <figure class="tile g-life photo" data-group="life">
+      <img src="images/siena.jpeg" alt="View over Siena's rooftops and narrow streets toward a brick church on the hill" loading="lazy">
+      <figcaption>A semester in Siena, Italy, spring 2026.</figcaption>
+    </figure>
+
+    <article class="tile g-life" data-group="life">
+      <h2>A few more things</h2>
+      <p>Sudoku every morning, with coffee. From Northern Virginia, and most of my free time goes to family.</p>
+    </article>
+
+  </main>
+
+  <footer class="end">
+    <h2>Say hi :&#41;</h2>
+    <p>I'm looking for new-grad software roles starting in 2027. Email is the fastest way to reach me.</p>
+    <div class="links">
+      <a href="mailto:degafemaya@gmail.com">degafemaya@gmail.com</a>
+      <a href="https://www.linkedin.com/in/maya-degafe/">LinkedIn</a>
+      <a href="https://github.com/maya-degafe">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
 </html>
